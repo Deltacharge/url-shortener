@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            word-break: break-all;
+        }
+
+        a {
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>URL Shortener</h1>
+
+    <input type="url" id="urlInput" placeholder="Enter URL here...">
+
+    <button onclick="shortenUrl()" action ="/url" method="POST">
+        Shorten URL
+    </button>
+
+    <div id="result"></div>
+
+    <script>
+        async function shortenUrl() {
+            const url = document.getElementById('urlInput').value;
+
+            if (!url) {
+                alert('Please enter a URL');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3000/url', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        originalUrl: url
+                    })
+                });
+
+                const data = await response.json();
+
+                document.getElementById('result').innerHTML = `
+                    <p>Short URL:</p>
+                    <a href="${data.shortUrl}" target="_blank">
+                        ${data.shortUrl}
+                    </a>
+                `;
+            } catch (error) {
+                console.error(error);
+
+                document.getElementById('result').innerHTML =
+                    '<p>Something went wrong.</p>';
+            }
+        }
+    </script>
+
+</body>
+
+</html>
